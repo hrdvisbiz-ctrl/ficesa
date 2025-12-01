@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Import Space Mono font for Bold Brutalism design */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+@theme inline {
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --color-background: #FFFFFF;
+  --color-foreground: #000000;
+  --color-card: #000000;
+  --color-card-foreground: #FFFFFF;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #000000;
+  --color-primary: #000000;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #F5F5F5;
+  --color-secondary-foreground: #000000;
+  --color-muted: #E0E0E0;
+  --color-muted-foreground: #666666;
+  --color-accent: #E63946;
+  --color-accent-foreground: #FFFFFF;
+  --color-destructive: #E63946;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: #000000;
+  --color-input: #FFFFFF;
+  --color-ring: #E63946;
+  --color-chart-1: #E63946;
+  --color-chart-2: #000000;
+  --color-chart-3: #FFFFFF;
+  --color-chart-4: #E63946;
+  --color-chart-5: #000000;
+  --color-sidebar: #FFFFFF;
+  --color-sidebar-foreground: #000000;
+  --color-sidebar-primary: #000000;
+  --color-sidebar-primary-foreground: #FFFFFF;
+  --color-sidebar-accent: #E63946;
+  --color-sidebar-accent-foreground: #FFFFFF;
+  --color-sidebar-border: #000000;
+  --color-sidebar-ring: #E63946;
+}
+
+:root {
+  --primary: #000000;
+  --primary-foreground: #FFFFFF;
+  --accent: #E63946;
+  --accent-foreground: #FFFFFF;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #FFFFFF;
+  --chart-1: #E63946;
+  --chart-2: #000000;
+  --chart-3: #FFFFFF;
+  --chart-4: #E63946;
+  --chart-5: #000000;
+  --radius: 0;
+  --background: #FFFFFF;
+  --foreground: #000000;
+  --card: #000000;
+  --card-foreground: #FFFFFF;
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+  --secondary: #F5F5F5;
+  --secondary-foreground: #000000;
+  --muted: #E0E0E0;
+  --muted-foreground: #666666;
+  --destructive: #E63946;
+  --destructive-foreground: #FFFFFF;
+  --border: #000000;
+  --input: #FFFFFF;
+  --ring: #E63946;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #000000;
+  --sidebar-accent: #E63946;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #000000;
+  --sidebar-ring: #E63946;
+}
+
+.dark {
+  /* Dark mode not used for Bold Brutalism design */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-white text-black;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /* Bold Brutalism Design Components */
+  
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  /* Brutalist thick border utility */
+  .border-brutalist {
+    border: 4px solid #000000;
+  }
+
+  /* Brutalist block style - dark background */
+  .block-brutalist {
+    border: 4px solid #000000;
+    background: #000000;
+    color: #FFFFFF;
+    padding: 2rem;
+  }
+
+  /* Brutalist block style - white background */
+  .block-brutalist-white {
+    border: 4px solid #000000;
+    background: #FFFFFF;
+    color: #000000;
+    padding: 2rem;
+  }
+
+  /* Red accent stripe */
+  .accent-stripe {
+    border-left: 8px solid #E63946;
+    padding-left: 1.5rem;
+  }
+
+  /* Sharp hover effect - invert colors */
+  .hover-invert {
+    transition: all 100ms linear;
+  }
+
+  .hover-invert:hover {
+    background-color: #000000;
+    color: #FFFFFF;
+    transform: scale(1.05);
+  }
+
+  .hover-invert-white:hover {
+    background-color: #FFFFFF;
+    color: #000000;
+    transform: scale(1.05);
+  }
+
+  /* Red accent button */
+  .btn-accent {
+    background-color: #E63946;
+    color: #FFFFFF;
+    border: 4px solid #E63946;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    transition: all 100ms linear;
+  }
+
+  .btn-accent:hover {
+    background-color: #FFFFFF;
+    color: #E63946;
+    transform: scale(1.05);
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1400px;
+    }
+  }
+}
